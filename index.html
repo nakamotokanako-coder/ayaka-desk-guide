@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鑑定机 かんたん使い方ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5EFE6;
+    --cream-dark:#E8DFD0;
+    --paper:#FEFCF8;
+    --peach:#F4C2A1;
+    --terracotta:#B5654E;
+    --terracotta-deep:#8B4A36;
+    --gold:#C9A961;
+    --ink:#2A2A35;
+    --ink-light:#595968;
+    --line:rgba(42,42,53,0.12);
+    --shadow:0 18px 45px rgba(42,42,53,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(244,194,161,.22), transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(201,169,97,.16), transparent 46%),
+      var(--cream);
+    color:var(--ink);
+    line-height:1.85;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+
+  /* ---- header ---- */
+  header{
+    text-align:center;
+    padding:64px 22px 40px;
+  }
+  .kicker{
+    font-family:'Fraunces',serif;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--terracotta);
+    margin-bottom:18px;
+  }
+  header h1{
+    font-family:'Shippori Mincho',serif;
+    font-weight:600;
+    font-size:2.05rem;
+    line-height:1.45;
+    color:var(--ink);
+    letter-spacing:.02em;
+  }
+  header p{
+    margin-top:18px;
+    color:var(--ink-light);
+    font-size:1rem;
+  }
+  .divider{
+    width:54px;height:2px;
+    background:var(--gold);
+    margin:30px auto 0;
+    border-radius:2px;
+  }
+
+  /* ---- intro card ---- */
+  .intro{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 26px;
+    box-shadow:var(--shadow);
+    margin-bottom:34px;
+  }
+  .intro p{font-size:1rem;color:var(--ink-light);}
+  .intro strong{color:var(--terracotta-deep);font-weight:600;}
+
+  /* ---- flow overview ---- */
+  .flow{
+    background:linear-gradient(160deg,var(--paper),var(--cream-dark));
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 24px;
+    box-shadow:var(--shadow);
+    margin-bottom:50px;
+  }
+  .flow h3{
+    font-family:'Shippori Mincho',serif;
+    font-size:1.1rem;font-weight:600;color:var(--terracotta-deep);
+    text-align:center;margin-bottom:20px;letter-spacing:.04em;
+  }
+  .flow-step{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:11px 0;
+  }
+  .flow-dot{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--terracotta);color:#fff;
+    font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .flow-step .t{font-size:.97rem;color:var(--ink);}
+  .flow-step .t b{color:var(--terracotta-deep);font-weight:600;}
+  .flow-arrow{
+    margin-left:14px;color:var(--gold);font-size:1.1rem;line-height:1;
+  }
+
+  /* ---- step ---- */
+  .step{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:30px 28px 26px;
+    box-shadow:var(--shadow);
+    margin-bottom:30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .step::before{
+    content:"";
+    position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--peach),var(--terracotta));
+  }
+  .step-head{
+    display:flex;align-items:center;gap:16px;margin-bottom:16px;
+  }
+  .num{
+    flex:none;
+    width:48px;height:48px;border-radius:50%;
+    background:var(--terracotta);
+    color:#fff;
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(181,101,78,.35);
+  }
+  .step-head h2{
+    font-family:'Shippori Mincho',serif;
+    font-size:1.3rem;font-weight:600;
+    color:var(--ink);
+    line-height:1.4;
+  }
+  .step p{font-size:1rem;color:var(--ink-light);margin-bottom:10px;}
+  .step p:last-child{margin-bottom:0;}
+  .step b{color:var(--terracotta-deep);font-weight:600;}
+
+  /* button chip look */
+  .chip{
+    display:inline-block;
+    padding:3px 13px;
+    border-radius:999px;
+    font-size:.92rem;font-weight:600;
+    margin:0 2px;
+    white-space:nowrap;
+  }
+  .chip-primary{background:var(--terracotta);color:#fff;}
+  .chip-secondary{background:var(--cream-dark);color:var(--terracotta-deep);border:1px solid var(--line);}
+  .chip-tab{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:600;}
+
+  .tip{
+    margin-top:14px;
+    background:var(--cream);
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:.94rem;
+    color:var(--ink-light);
+    border:1px dashed var(--gold);
+  }
+  .tip span{font-weight:600;color:var(--terracotta-deep);}
+
+  /* warning callout */
+  .warn{
+    margin-top:14px;
+    background:#FBF1EC;
+    border:1px solid rgba(181,101,78,.3);
+    border-left:4px solid var(--terracotta);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:.94rem;color:var(--terracotta-deep);
+  }
+  .warn b{font-weight:600;}
+
+  .mini-list{margin:6px 0 0;padding-left:0;list-style:none;}
+  .mini-list li{
+    position:relative;padding-left:22px;margin-bottom:8px;
+    font-size:.97rem;color:var(--ink-light);
+  }
+  .mini-list li::before{
+    content:"";position:absolute;left:4px;top:11px;
+    width:7px;height:7px;border-radius:50%;background:var(--gold);
+  }
+
+  /* section title between steps */
+  .sec-title{
+    font-family:'Shippori Mincho',serif;
+    font-size:1.15rem;font-weight:600;
+    color:var(--terracotta-deep);
+    margin:46px 0 22px;
+    text-align:center;
+    letter-spacing:.04em;
+  }
+  .sec-title::after{
+    content:"";display:block;width:38px;height:2px;
+    background:var(--gold);margin:12px auto 0;border-radius:2px;
+  }
+
+  /* closing */
+  .closing{
+    text-align:center;
+    margin-top:54px;
+    padding:34px 26px;
+    background:linear-gradient(160deg,var(--paper),var(--cream-dark));
+    border-radius:22px;
+    border:1px solid var(--line);
+  }
+  .closing h3{
+    font-family:'Shippori Mincho',serif;
+    font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:12px;
+  }
+  .closing p{color:var(--ink-light);font-size:1rem;}
+
+  @media(max-width:520px){
+    header{padding:46px 18px 30px;}
+    header h1{font-size:1.7rem;}
+    .step{padding:24px 20px 22px;}
+    .num{width:42px;height:42px;font-size:1.2rem;}
+    .step-head h2{font-size:1.15rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Kantei Desk · Guide</div>
+  <h1>鑑定机<br>かんたん使い方ガイド</h1>
+  <p>お客様からのお申し込み・ご予約の登録・記録が、ひとつに。</p>
+  <div class="divider"></div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p>「鑑定机」は、<strong>お客様からのお申し込み</strong>・<strong>ご予約の登録</strong>・<strong>顧客カルテ（お客様の記録）</strong>が、ぜんぶひとつにまとまった画面です。iPadのSafariで、指だけで使えます。<br>まずは下の「ぜんたいの流れ」を見て、それからひとつずつ進めていきましょう。</p>
+  </div>
+
+  <div class="flow">
+    <h3>ぜんたいの流れ ― お申し込みから鑑定まで</h3>
+    <div class="flow-step">
+      <div class="flow-dot">1</div>
+      <div class="t">お客様が<b>申し込みフォーム</b>から送信 → 先生にメールが届き、カルテに新しいカードができます</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-dot">2</div>
+      <div class="t">先生が<b>LINEやDMでお客様と日にちを相談</b>して、ご予約日を決めます</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-dot">3</div>
+      <div class="t">机の<b>「予約管理」</b>で、決まった日を<b>登録</b>します</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-dot">4</div>
+      <div class="t">当日、<b>「顧客カルテ」</b>を見ながら鑑定します</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">1</div>
+      <h2>机を開く</h2>
+    </div>
+    <p>iPadのSafariで、お渡ししたリンクを開きます。ホーム画面にアイコンを置いておくと、毎回さがさずワンタップで開けます。</p>
+    <p>画面の上に、4つのボタン（タブ）があります。タップで切りかえられます。</p>
+    <ul class="mini-list">
+      <li><span class="chip chip-tab">今日の予定</span> … その日の予定とカレンダーを見る</li>
+      <li><span class="chip chip-tab">鑑定書</span> … 鑑定書を準備する</li>
+      <li><span class="chip chip-tab">顧客カルテ</span> … お客様の記録を見る</li>
+      <li><span class="chip chip-tab">予約管理</span> … ご予約を登録・取り消す</li>
+    </ul>
+  </div>
+
+  <div class="sec-title">お申し込み 〜 ご予約登録のながれ</div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">2</div>
+      <h2>お申し込みが届く</h2>
+    </div>
+    <p>お客様が申し込みフォームから送信すると、お客様の画面には「<b>ありがとうございます</b>」と出ます。</p>
+    <p>そのとき、先生のほうには次の2つが届きます。</p>
+    <ul class="mini-list">
+      <li>「<b>【予約リクエスト】</b>…」という件名の<b>お知らせメール</b></li>
+      <li><span class="chip chip-tab">顧客カルテ</span>に、そのお客様の<b>新しいカード</b></li>
+    </ul>
+    <div class="tip"><span>ひとことメモ：</span>この時点では、まだ「お申し込みが来た」だけです。日にちはこれから先生が決めます。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">3</div>
+      <h2>お客様と日にちを決める</h2>
+    </div>
+    <p>届いたメールを見て、<b>LINEやDMでお客様と直接やりとり</b>して、ご予約の日と時間を相談して決めます。</p>
+    <div class="warn"><b>大切なところ：</b>机のなかに「これで確定」というボタンはありません。日にちは、いつもどおり先生がお客様とお話しして決めてください。決まったら、次の「予約を登録する」に進みます。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">4</div>
+      <h2>予約を登録する</h2>
+    </div>
+    <p><span class="chip chip-tab">予約管理</span>を開いて、<span class="chip chip-primary">＋ 予約を登録</span>を押します。</p>
+    <ul class="mini-list">
+      <li>お客様の<b>お名前</b>とご予約の<b>日にち</b>を入れる</li>
+      <li><b>開始時刻</b>は、2つのまるい選択ボックスから「○時」「○分」をえらぶ（30分きざみ・9時〜21時）</li>
+      <li>メニューやメモも、必要なら入れる</li>
+    </ul>
+    <p>登録すると、<b>お客様にそのまま送れる確認のメッセージ</b>が画面に出ます。<span class="chip chip-secondary">文面をコピー</span>を押して、LINEやDMに貼り付けてお客様に送れます。</p>
+    <div class="warn"><b>もし時間が重なっていたら：</b>「<b>⚠ この時間は既に予約が入っています…ダブルブッキングになります。</b>」と出ます。そのときは時間を見なおしてください。</div>
+  </div>
+
+  <div class="sec-title">予約のキャンセル・カルテ</div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">5</div>
+      <h2>予約を取り消す</h2>
+    </div>
+    <p>取り消したいときは、<b>うまっている予約の枠をタップ</b>します。出てきた画面で<span class="chip chip-secondary">この予約を取り消す</span>を押します。</p>
+    <p>確認のメッセージが出るので、もう一度すすめると「<b>✓ 取り消しました。</b>」と出て、ご予約が消えます。</p>
+    <p>このときも、<b>お客様にお伝えするキャンセルの文面</b>が出てコピーできます。そのままLINEやDMで送れます。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">6</div>
+      <h2>顧客カルテを見る</h2>
+    </div>
+    <p><span class="chip chip-tab">顧客カルテ</span>を開いて、お客様を探します。カルテには、これまでの<b>ご来店の回数</b>や<b>来店の記録</b>、<b>命式へのリンク</b>などがまとまっています。</p>
+    <div class="tip"><span>安心ポイント：</span>取り消した予約は、<b>来店回数や記録には数えません</b>。キャンセルしても「○回目」がずれないようになっています。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <div class="num">7</div>
+      <h2>今日の予定・カレンダーを見る</h2>
+    </div>
+    <p><span class="chip chip-tab">今日の予定</span>を開くと、<b>カレンダー</b>でその日の予定が確認できます。</p>
+    <div class="tip"><span>いまの注意：</span>画面のうち「本日のご予約」の欄は、まだ<b>見本（サンプル）の表示</b>です。実際のご予約は、その下の<b>カレンダー</b>でご確認ください。</div>
+  </div>
+
+  <div class="closing">
+    <h3>困ったときは</h3>
+    <p>「文面をコピー」がうまくいかないときは、その文章を<b>長押しして「コピー」</b>を選べば同じことができます。<br>動きがおかしいときは、いったん画面を閉じてもう一度開けば大丈夫です。<br>それでも分からないところは、いつでも気軽に聞いてくださいね。</p>
+  </div>
+
+</div>
+
+</body>
+</html>
